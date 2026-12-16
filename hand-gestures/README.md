@@ -68,9 +68,10 @@ flowchart LR
 
 ## Installation
 
+From the Computer Vision Lab root. [Original project repository](https://github.com/10yukine/vector-hand-gesture-counter).
+
 ```bash
-git clone https://github.com/10yukine/vector-hand-gesture-counter.git
-cd vector-hand-gesture-counter
+cd hand-gestures
 python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

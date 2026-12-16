@@ -14,9 +14,10 @@ hard-coded image path, and was rebuilt into one tested tool.
 
 ## Installation
 
+From the Computer Vision Lab root. [Original project repository](https://github.com/10yukine/cv-segmentation-morphology-suite).
+
 ```bash
-git clone https://github.com/10yukine/cv-segmentation-morphology-suite.git
-cd cv-segmentation-morphology-suite
+cd image-suite
 python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
