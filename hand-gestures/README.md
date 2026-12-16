@@ -68,7 +68,7 @@ flowchart LR
 
 ## Installation
 
-From the Computer Vision Lab root. [Original project repository](https://github.com/10yukine/vector-hand-gesture-counter).
+From the Computer Vision Lab root. [Original project snapshot](https://github.com/10yukine/computer-vision-lab/tree/db233a8fb5f443a6a05fef17c81eeb9331669769) (imported with Git history).
 
 ```bash
 cd hand-gestures

@@ -14,7 +14,7 @@ hard-coded image path, and was rebuilt into one tested tool.
 
 ## Installation
 
-From the Computer Vision Lab root. [Original project repository](https://github.com/10yukine/cv-segmentation-morphology-suite).
+From the Computer Vision Lab root. [Original project snapshot](https://github.com/10yukine/computer-vision-lab/tree/9bc2b62330b3a4ecb489498fa7641eaeabb29c9f) (imported with Git history).
 
 ```bash
 cd image-suite
