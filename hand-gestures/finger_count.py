@@ -6,6 +6,7 @@ Pure Python: works on anything with .x/.y attributes, so it is testable without 
 WRIST, THUMB_IP, THUMB_TIP = 0, 3, 4
 INDEX_MCP, MIDDLE_MCP, PINKY_MCP = 5, 9, 17
 FINGERS = [(8, 5), (12, 9), (16, 13), (20, 17)]  # (tip, MCP knuckle) for index..pinky
+THUMB_MARGIN = 0.05  # minimum sideways extension, as a fraction of palm width
 
 
 def count_hand_fingers(landmarks, width: int, height: int) -> int:
@@ -28,8 +29,9 @@ def count_hand_fingers(landmarks, width: int, height: int) -> int:
     # The thumb moves sideways, so test it against the across-palm axis instead.
     # Pinky knuckle -> index knuckle points toward the thumb side on either hand,
     # which makes this work for left/right hands and palm/back views without a handedness flag.
-    # ponytail: a thumb held parallel to the index finger sits near dot == 0 and can flicker;
-    # add a margin relative to palm width if that matters.
-    thumb = dot(vec(PINKY_MCP, INDEX_MCP), vec(THUMB_IP, THUMB_TIP)) > 0
+    # Compare the sideways projection to a fraction of palm width. Multiplying both
+    # sides by that width avoids normalizing (including for coincident knuckles).
+    across = vec(PINKY_MCP, INDEX_MCP)
+    thumb = dot(across, vec(THUMB_IP, THUMB_TIP)) > THUMB_MARGIN * dot(across, across)
 
     return fingers + thumb
